@@ -1,0 +1,17 @@
+[package]
+name = "gear-door"
+description = "The control door the Gear apps open to agents: JSON lines on 127.0.0.1 with a token, live entries to find the window, the client, the ctl pieces, the MCP relay and the in-app Claude Code assistant's plumbing"
+version = "0.4.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+repository = "https://github.com/GearProductions/gear-door"
+rust-version = "1.90"
+
+[dependencies]
+serde_json = "1.0"
+# The token's 32 bytes from the system's random source (ProcessPrng on Windows): pure Rust.
+getrandom = "0.4"
+
+[profile.release]
+debug = "line-tables-only"
